@@ -99,5 +99,5 @@ docker images
 
 Step 8. If you want to save this new container as a file:
 ```
-docker save <imageid> chartmaker.vX.X.tar
+docker commit <imageid> chartmaker.vX.X.tar
 ```

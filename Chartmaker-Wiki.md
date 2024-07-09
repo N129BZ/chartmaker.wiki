@@ -47,9 +47,9 @@ File::Copy
 
 # Installing on a docker image
 
-Step 1. - Pull an official osgeo/gdal docker image (only tested with ubuntu-full)
+Step 1. - Pull an official osgeo/gdal docker image
 ```
-Enter: docker pull osgeo/gdal:ubuntu-full-3.9.1
+Enter: docker pull osgeo/gdal:ubuntu-small-3.6.3
 ```  
 Step 2. - get the Image ID
 ```

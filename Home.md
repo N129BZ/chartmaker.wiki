@@ -69,7 +69,7 @@ docker images
 
 Make note of the 12 character Image ID as listed for the osgeo/gdal image
 ```
-Step 3. - Launch a container of this image in an interactive terminal
+Step 3. - Launch a container that uses this image in an interactive terminal
 ```
 docker run -it <imageid>
 ```

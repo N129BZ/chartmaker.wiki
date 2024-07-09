@@ -85,3 +85,19 @@ apt install nano
 
 nano /home/chartmaker/settings.json
 ```
+
+Step 6. **MOST IMPORTANT STEP** - commit the docker container to persist it as a new image
+```
+Enter docker ps -a to list all containers. Make note of the container you're using and copy the container ID (not an image ID)
+docker commit <containerid> <my useful descriptor>/chartmaker
+```
+
+Step 7. After committing the new container, get the new image id:
+```
+docker images
+```
+
+Step 8. If you want to save this new container as a file:
+```
+docker save <imageid> chartmaker.vX.X.tar
+```

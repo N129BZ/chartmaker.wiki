@@ -74,30 +74,40 @@ apt install -y \
      cpanminus \   
      git
 ```
-Step 5. - clone the repository - **Note that there is no **_/home/userid_** folder in a docker container, so I just cloned into the /home folder**
+
+Step 5. - install node and npm **NOTE: USE OF NVM HIGHLY RECOMMENDED as it will install both node and npm**
+```
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
+
+After this is done, there will be an export statement generated in the terminal, copy and paste it back into the prompt and hit enter, then:
+
+nvm install --lts
+nvm use --lts
+```
+Step 6. - clone the repository - **Note that there is no **_/home/userid_** folder in a docker container, so I just cloned into the /home folder**
 ```
 cd /home
 clone https://github.com/n129bz/chartmaker.git
 ```
-Step 6. (Optional) - install and use your favorite text editor (nano shown) and edit the settings.json file to select which chart(s) to process
+Step 7. (Optional) - install and use your favorite text editor (nano shown) and edit the settings.json file to select which chart(s) to process
 ```
 apt install nano
 
 nano /home/chartmaker/settings.json
 ```
 
-Step 6. **MOST IMPORTANT STEP** - commit the docker container to persist it as a new image
+Step 8. **MOST IMPORTANT STEP** - commit the docker container to persist it as a new image
 ```
 Enter docker ps -a to list all containers. Make note of the container you're using and copy the container ID (not an image ID)
 docker commit <containerid> <my useful descriptor>/chartmaker
 ```
 
-Step 7. After committing the new container, get the new image id:
+Step 9. After committing the new container, get the new image id:
 ```
 docker images
 ```
 
-Step 8. If you want to save this new container as an archive file:
+Step 10. If you want to save this new container as an archive file:
 ```
 docker commit <imageid> chartmaker.vX.X.tar
 ```

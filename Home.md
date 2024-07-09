@@ -114,10 +114,7 @@ Step 8. **MOST IMPORTANT STEP** - commit the docker container **to persist it as
 Enter docker ps -a to list all containers. Make note of the container you're 
 you're using and copy the container ID (not an image ID) and enter:
 
-docker commit <containerid> <your desired filename>
-
-NOTE: docker will save the file as a .tar archive, to load that archived image directly into docker:
-docker load --input <your saved image archive name>
+docker commit <containerid> <your desired image name>
 ```
 
 Step 9. After committing the new container, get the new image id:
@@ -134,8 +131,12 @@ cd /home/chartmaker
 node make
 ```
 
-Optional Step 11. If you want to save this new container as an archive file, open a new terminal and enter:
+Optional Step 11. If you want to save this new image as an archive file, open a new terminal and enter:
 ```
-docker commit <new image id> yourprefix/chartmaker.vX.X.tar
+NOTE: docker will save the file as a .tar archive
+docker save -o <your file name>.tar <new image id> 
+
+TO LOAD saved your image archive directly into docker,
+docker load --input <your saved image archive name>.tar
 ```
 

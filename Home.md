@@ -116,7 +116,7 @@ you're using and copy the container ID (not an image ID) and enter:
 
 docker commit <containerid> <your desired filename>
 
-NOTE: docker will save the file as a .tar archive, to load that archive directly into docker:
+NOTE: docker will save the file as a .tar archive, to load that archived image directly into docker:
 docker load --input <your saved image archive name>
 ```
 

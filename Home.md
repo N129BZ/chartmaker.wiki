@@ -114,7 +114,10 @@ Step 8. **MOST IMPORTANT STEP** - commit the docker container **to persist it as
 Enter docker ps -a to list all containers. Make note of the container you're 
 you're using and copy the container ID (not an image ID) and enter:
 
-docker commit <containerid> <your desired identifier>
+docker commit <containerid> <your desired filename>
+
+NOTE: docker will save the file as a .tar archive, to load that archive directly into docker:
+docker load --input <your saved image name>.tar
 ```
 
 Step 9. After committing the new container, get the new image id:

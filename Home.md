@@ -88,7 +88,7 @@ nvm use --lts
 Step 6. - clone the repository - **Note that there is no **_/home/userid_** folder in a docker container, so I just cloned into the /home folder**
 ```
 cd /home
-clone https://github.com/n129bz/chartmaker.git
+git clone https://github.com/n129bz/chartmaker.git
 ```
 Step 7. (Optional) - install and use your favorite text editor (nano shown) and edit the settings.json file to select which chart(s) to process
 ```

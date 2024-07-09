@@ -61,7 +61,7 @@ Step 3. - Launch a container of this image in an interactive terminal, giving it
 ```
 Enter: docker run -it <imageid> chartmaker
 ```
-Step 4. - Install all required programs as listed above, except gdal-bin **but include git**
+Step 4. - Install all required programs as listed above, except gdal-bin (since we're using their official image) **but include git**
 ```
 apt install -y \   
      sqlite3 \   

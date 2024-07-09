@@ -97,7 +97,7 @@ copy and paste it back into the prompt and hit enter, then:
 nvm install --lts
 nvm use --lts
 ```
-Step 6. - clone the repository - **Note that there is no **_/home/userid_** folder in a docker container, so I just cloned into the /home folder**
+Step 6. - clone the repository - **Note that there is no **_/home/userid_** folder in a docker container, so clone chartmaker into the /home folder**
 ```
 cd /home
 git clone https://github.com/n129bz/chartmaker.git

@@ -49,17 +49,17 @@ File::Copy
 
 Step 1. - Pull an official osgeo/gdal docker image
 ```
-Enter: docker pull osgeo/gdal:ubuntu-small-3.6.3
+docker pull osgeo/gdal:ubuntu-small-3.6.3
 ```  
 Step 2. - get the Image ID
 ```
-Enter: docker images
+docker images
 
 Make note of the 12 character Image ID as listed for the osgeo/gdal image
 ```
 Step 3. - Launch a container of this image in an interactive terminal, giving it a readable container name
 ```
-Enter: docker run -it <imageid> chartmaker
+docker run -it <imageid> chartmaker
 ```
 Step 4. - Install all required programs as listed above, except gdal-bin (since we're using their official image) **but include git**
 ```

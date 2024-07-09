@@ -17,7 +17,6 @@ sudo \
      unzip \         
      build-essential \    
      libgdal-dev \   
-     cpanminus \   
      gdal-bin    
 ```
 
@@ -83,7 +82,6 @@ apt install -y \
      unzip \         
      build-essential \    
      libgdal-dev \   
-     cpanminus \   
      git
 ```
 

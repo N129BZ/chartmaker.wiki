@@ -132,7 +132,7 @@ cd /home/chartmaker
 node make
 ```
 
-Optional Step 11. If you want to save this new image as an archive file, open a new terminal and enter:
+Optional Step 11. If you want to save this new image as an archive file   
 NOTE: See https://docs.docker.com/reference/cli/docker/image/save/
 ```
 NOTE: docker will save the file as a .tar archive

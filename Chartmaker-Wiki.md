@@ -45,7 +45,7 @@ File::Slurp
 File::Copy
 ```
 
-# Installing Required apps/libraries on a docker image
+# Installing on a docker image
 
 Step 1. - Pull an official osgeo/gdal docker image (only tested with ubuntu-full)
 ```

@@ -79,7 +79,8 @@ Step 5. - install node and npm **NOTE: USE OF NVM HIGHLY RECOMMENDED as it will 
 ```
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
 
-After this is done, there will be an export statement generated in the terminal, copy and paste it back into the prompt and hit enter, then:
+After this is done, there will be an export statement generated in the terminal, 
+copy and paste it back into the prompt and hit enter, then:
 
 nvm install --lts
 nvm use --lts

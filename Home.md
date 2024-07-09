@@ -97,7 +97,7 @@ Step 7. After committing the new container, get the new image id:
 docker images
 ```
 
-Step 8. If you want to save this new container as a file:
+Step 8. If you want to save this new container as an archive file:
 ```
 docker commit <imageid> chartmaker.vX.X.tar
 ```

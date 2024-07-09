@@ -74,7 +74,7 @@ apt install -y \
      cpanminus \   
      git
 ```
-Step 5. - clone the repository - **Note that there is no /home/userid folder in a docker container, so I installed in the /home folder**
+Step 5. - clone the repository - **Note that there is no _**/home/userid**_ folder in a docker container, so I installed in the /home folder**
 ```
 cd /home
 clone https://github.com/n129bz/chartmaker.git

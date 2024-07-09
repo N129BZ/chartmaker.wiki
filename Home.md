@@ -109,10 +109,11 @@ apt install nano
 nano /home/chartmaker/settings.json
 ```
 
-Step 8. **MOST IMPORTANT STEP** - commit the docker container **to persist it as a new image**
+Step 8. **MOST IMPORTANT STEP** - commit the docker container **to persist it as a new image**   
+NOTE: See https://ktomk.github.io/pipelines/doc/DOCKER-NAME-TAG.html
 ```
-Enter docker ps -a to list all containers. Make note of the container you're 
-you're using and copy the container ID (not an image ID) and enter:
+Enter docker ps -a to list all containers. Make note of the container
+being used and copy the container ID (not an image ID) and enter:
 
 docker commit <containerid> <your desired image name>
 ```
@@ -132,6 +133,7 @@ node make
 ```
 
 Optional Step 11. If you want to save this new image as an archive file, open a new terminal and enter:
+NOTE: See https://docs.docker.com/reference/cli/docker/image/save/
 ```
 NOTE: docker will save the file as a .tar archive
 docker save -o <your file name>.tar <new image id> 

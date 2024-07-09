@@ -20,10 +20,19 @@ sudo \
      cpanminus \   
      gdal-bin    
 ```
-Step 2. perlsetup.sh - In a terminal, navigate to your cloned instance of chartmaker
+Step 2. - Clone the repository (shown as cloned from the /home/user folder
 ```
-Enter: chmod +x perlsetup.sh
-Then run the script: ./perlsetup.sh
+cd /home/userid
+git clone https://github.com/n129bz/chartmaker.git
+```
+Step 3. Set execute permissions on perlsetup.sh - In a terminal, navigate to your cloned instance of chartmaker
+```
+cd /home/userid/chartmaker
+chmod +x perlsetup.sh
+```
+Step 4. - Run the script
+```
+./perlsetup.sh
 
 *Note: This will install the following Perl utilities: 
 strict
@@ -65,9 +74,9 @@ apt install -y \
      cpanminus \   
      git
 ```
-Step 5. - clone the repository
+Step 5. - clone the repository - **Note that there is no userid for a docker container, so I installed in the /home folder**
 ```
-cd home
+cd /home
 clone https://github.com/n129bz/chartmaker.git
 ```
 Step 6. (Optional) - install and use your favorite text editor (nano shown) and edit the settings.json file to select which chart(s) to process

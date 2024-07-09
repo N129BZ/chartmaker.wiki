@@ -57,9 +57,9 @@ docker images
 
 Make note of the 12 character Image ID as listed for the osgeo/gdal image
 ```
-Step 3. - Launch a container of this image in an interactive terminal, giving it a readable container name
+Step 3. - Launch a container of this image in an interactive terminal
 ```
-docker run -it <imageid> chartmaker
+docker run -it <imageid>
 ```
 Step 4. - Install all required programs as listed above, except gdal-bin (since we're using their official image) **but include git**
 ```

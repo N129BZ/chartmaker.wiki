@@ -20,7 +20,19 @@ sudo \
      cpanminus \   
      gdal-bin    
 ```
-Step 2. - Clone the repository (shown as cloned from the /home/user folder
+
+Step 2. - Install node and npm **NOTE: USE OF NVM HIGHLY RECOMMENDED as it will install both node and npm**
+```
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
+
+After this is done, there will be an export statement generated in the terminal, 
+copy and paste it back into the prompt and hit enter, then:
+
+nvm install --lts
+nvm use --lts
+```
+
+Step 3. - Clone the repository (shown as cloned from the /home/user folder
 ```
 cd /home/userid
 git clone https://github.com/n129bz/chartmaker.git
@@ -61,7 +73,7 @@ Step 3. - Launch a container of this image in an interactive terminal
 ```
 docker run -it <imageid>
 ```
-Step 4. - Install all required programs as listed above, except gdal-bin (since we're using their official image) **but include git**
+Step 4. - Install all required programs **except gdal-bin** (since we're using their official image) **but include git**
 ```
 apt install -y \   
      sqlite3 \   

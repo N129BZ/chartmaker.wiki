@@ -31,7 +31,7 @@ The FAA publishes charts 20 days *before* the official chart date, and chartmake
 ```     
 * ***tile image quality percentage,*** tileimagequality has a huge effect on png processing time, not quite as much with webp*    
 ```
-"tileimagequality" : 80   <- percentage (1-100) greatly affects processing speed and database size
+"tileimagequality" : 50   <- percentage (1-100) greatly affects processing speed and database size
 "zoomrange" : "1-12"      <- range of overviews to produce, higher takes longer and can make db huge
 ```   
 * ***chartprocessindexes*** control which chart types to process. Each faachartname is an array with 3 values: FAA chart name,

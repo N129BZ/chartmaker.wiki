@@ -35,7 +35,7 @@ The FAA publishes charts 20 days *before* the official chart date, and chartmake
 "zoomrange" : "1-12"      <- range of overviews to produce, higher takes longer and can make db huge
 ```   
 * ***chartprocessindexes*** control which chart types to process. Each faachartname is an array with 3 values: FAA chart name,
-chart type, and an alias (not used for vfr charts.) The chartprocessindexes array values correspond to the ordinal position (zero-based) in the faachartnames list. Array entries cab be reordered or omitted for specific chart(s) processing. 
+chart type, and an alias (not used for vfr charts.) The chartprocessindexes array values correspond to the ordinal position (zero-based) in the faachartnames list. Array entries can be reordered or omitted for specific chart(s) processing. Examples: **[0,6]** or **[5,4]**      
 **WARNING**: Editing of any of the faachartnames values will break the application!*   
 ```
 "chartprocessindexes": [0,1,2,3,4,5,6], <- charts represented by indexes 0-5 will be processed, in this order   

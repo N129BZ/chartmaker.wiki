@@ -128,15 +128,15 @@ File::Copy
 
 # Installing on a docker image
 
-Step 1. - Pull an official osgeo/gdal docker image
+Step 1. - Pull debian 12 docker image
 ```
-docker pull osgeo/gdal:ubuntu-small-3.6.3
+docker pull debian:stable-slim
 ```  
 Step 2. - get the Image ID
 ```
 docker images
 
-Make note of the 12 character Image ID as listed for the osgeo/gdal image
+Make note of the 12 character Image ID as listed for the debian image
 ```
 Step 3. - Launch a container that uses this image in an interactive terminal
 ```
@@ -152,6 +152,7 @@ apt install -y \
      unzip \         
      build-essential \    
      libgdal-dev \   
+     gdal-bin
      git
 ```
 
@@ -165,19 +166,19 @@ copy and paste it back into the prompt and hit enter, then:
 nvm install --lts
 nvm use --lts
 ```
-Step 6. - clone the repository - **Note that there is no **_/home/userid_** folder in a docker container, so clone chartmaker into the /home folder**
+Step 6. - clone the repository - **Note that there is no **_/home/userid_** folder in a docker container, so I recommend cloning chartmaker into the base folder**
 ```
-cd /home
+cd /
 git clone https://github.com/n129bz/chartmaker.git
 ```
 Step 7. (Optional) - install and use your favorite text editor (nano shown) and edit the settings.json file to select which chart(s) to process
 ```
 apt install nano
 
-nano /home/chartmaker/settings.json
+nano /chartmaker/settings.json
 ```
 
-Step 8. **MOST IMPORTANT STEP** - commit the docker container **to persist it as a new image**   
+Step 8. **MOST IMPORTANT STEP** - commit the docker container **to persist it as a new image**       
 NOTE: See https://ktomk.github.io/pipelines/doc/DOCKER-NAME-TAG.html
 ```
 Enter docker ps -a to list all containers. Make note of the container

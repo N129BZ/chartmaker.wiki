@@ -94,9 +94,10 @@ Step 2. - Install node and npm **NOTE: USE OF NVM HIGHLY RECOMMENDED as it will 
 ```
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
 
-After this is done, there will be an export statement generated in the terminal, 
+After this is done, we must re-source .bashrc to get nvm into the path environment variable, then install node: 
 copy and paste it back into the prompt and hit enter, then:
 
+source .bashrc
 nvm install --lts
 nvm use --lts
 ```
@@ -160,16 +161,16 @@ Step 5. - install node and npm **NOTE: USE OF NVM HIGHLY RECOMMENDED as it will 
 ```
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
 
-After this is done, there will be an export statement generated in the terminal, 
-copy and paste it back into the prompt and hit enter, then:
-
+After this is done, re-source .bashrc to add nvm to the path, then install the long-term-support version of node:
+source /root/.bashrc
 nvm install --lts
 nvm use --lts
 ```
-Step 6. - clone the repository - **Note that there is no **_/home/userid_** folder in a docker container, so I recommend cloning chartmaker into the base folder**
+Step 6. - clone the repository into the base folder**
 ```
 cd /
 git clone https://github.com/n129bz/chartmaker.git
+cd chartmaker
 ```
 Step 7. (Optional) - install and use your favorite text editor (nano shown) and edit the settings.json file to select which chart(s) to process
 ```

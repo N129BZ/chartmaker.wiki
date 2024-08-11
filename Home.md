@@ -144,7 +144,7 @@ Step 3. - Launch a container that uses this image in an interactive terminal
 ```
 docker run -it <imageid>
 ```
-Step 4. - Install all required programs **except gdal-bin** (since we're using their official image) **but include git**
+Step 4. - Install all required programs    
 ```
 apt install -y \   
      sqlite3 \   

@@ -16,7 +16,7 @@ The FAA publishes charts 20 days *before* the official chart date, and chartmake
 #### settings.json values
 * ***attribution*** is a database metadata value that many mapping applications use for acknowledgement of the database creator*   
 ```
-"attribution": "Aviation charts <a href='https://github.com/n129bz/chartmaker'>github.com/n129bz/chartmaker</a>"   
+"attribution": "Aviation charts <a href='https://github.com/n129bz/chartmaker'>github.com/n129bz/chartmaker</a>",   
 ```   
 * ***curl download templates,*** values inside brackets <> are programmatically replaced with values to match FAA's file names*       
 ```
@@ -26,14 +26,14 @@ The FAA publishes charts 20 days *before* the official chart date, and chartmake
 ```  
 * ***application flags***   
 ```
-"renameworkarea": false       <- if true, will append chart date to the working folder name  
-"logtofile": true             <- if true will produce a file "debug.log"  
-"cleanprocessfolders": false  <- if true then working folders are removed after processing
+"renameworkarea": false,       <- if true, will append chart date to the working folder name  
+"logtofile": true,             <- if true will produce a file "debug.log"  
+"cleanprocessfolders": false,  <- if true then working folders are removed after processing
 ```     
 * ***tile image quality percentage,*** tileimagequality has a huge effect on png processing time, not quite as much with webp*    
 ```
-"tileimagequality" : 50   <- percentage (1-100) greatly affects processing speed and database size
-"zoomrange" : "1-12"      <- range of overviews to produce, higher takes longer and can make db huge
+"tileimagequality" : 50,   <- percentage (1-100) greatly affects processing speed and database size
+"zoomrange" : "1-12",      <- range of overviews to produce, higher takes longer and can make db huge
 ```   
 * ***chartprocessindexes*** control which chart types to process. Each faachartname is an array with 3 values: FAA chart name,
 chart type, and an alias (not used for vfr charts.) The chartprocessindexes array values correspond to the ordinal position (zero-based) in the faachartnames list. Array entries can be reordered or omitted for specific chart(s) processing.   
@@ -47,9 +47,9 @@ Examples: **[0,6]** or **[6,5,3]**
     ["Grand_Canyon", "vfr", ""],
     ["Terminal", "vfr", ""],         
     ["Helicopter", "vfr", ""],   
-    ["DDECUS", "ifr", "Enroute_Low"]  <- aliases for DDECUS are required (Digital Data Enroute Continental US)
+    ["DDECUS", "ifr", "Enroute_Low"],  <- aliases for DDECUS are required (Digital Data Enroute Continental US)
     ["DDECUS", "ifr", "Enroute_High"]
-]
+],
 ```       
 * ***layertypeindex*** controls the layertype and therefore how it will be rendered on a map, for example If you will be overlaying an OSM map with your chartmaker map*   
 ```
@@ -57,7 +57,7 @@ Examples: **[0,6]** or **[6,5,3]**
 "layertypes": [   
     "baselayer",    
     "overlay"   
-]
+],
 ```      
 * ***tiledriverindex*** determines the tiledriver type, for example webp produces the smallest image size but png produces the sharpest images*   
 ```

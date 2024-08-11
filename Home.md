@@ -20,8 +20,9 @@ The FAA publishes charts 20 days *before* the official chart date, and chartmake
 ```   
 * ***curl download templates,*** values inside brackets <> are programmatically replaced with values to match FAA's file names*       
 ```
-"vfrdownloadtemplate": "https://aeronav.faa.gov/visual/<chartdate>/All_Files/<charttype>.zip"   
-"ifrdownloadtemplate": "https://aeronav.faa.gov/enroute/<chartdate>/<charttype>.zip"
+"vfrdownloadtemplate": "https://aeronav.faa.gov/visual/<chartdate>/All_Files/<charttype>.zip",   
+"ifrdownloadtemplate": "https://aeronav.faa.gov/enroute/<chartdate>/<charttype>.zip",
+"vfrindividualtemplate": "https://aeronav.faa.gov/visual/<chartdate>/sectional-files/<charttype>.zip",    
 ```  
 * ***application flags***   
 ```

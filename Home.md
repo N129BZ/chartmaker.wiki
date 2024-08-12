@@ -86,7 +86,8 @@ sudo \
      imagemagick \         
      curl \         
      unzip \         
-     build-essential \    
+     build-essential \  
+     libssl-dev \      
      libgdal-dev \   
      gdal-bin    
 ```

@@ -80,17 +80,17 @@ Note: Most linux machines have Perl installed by default
 Step 1. Apt Install
 ```
 sudo \   
-  apt install -y \   
-     sqlite3 \   
-     pngquant \        
-     imagemagick \         
-     curl \         
-     unzip \         
-     build-essential \  
-     libssl-dev \      
-     libgdal-dev \ 
-     cpanminus \     
-     gdal-bin    
+  apt install -y \
+     sqlite3 \
+     pngquant \
+     imagemagick \
+     curl \
+     unzip \
+     build-essential \
+     libssl-dev \
+     libgdal-dev \
+     cpanminus \
+     gdal-bin
 ```
 
 Step 2. - Install node and npm **NOTE: USE OF NVM HIGHLY RECOMMENDED as it will install both node and npm**

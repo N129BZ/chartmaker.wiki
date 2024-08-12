@@ -88,7 +88,8 @@ sudo \
      unzip \         
      build-essential \  
      libssl-dev \      
-     libgdal-dev \   
+     libgdal-dev \ 
+     cpanminus \     
      gdal-bin    
 ```
 
@@ -154,8 +155,10 @@ apt install -y \
      curl \         
      unzip \         
      build-essential \    
-     libgdal-dev \   
-     gdal-bin
+     libgdal-dev \ 
+     libssl-dev \
+     cpanminus \        
+     gdal-bin \   
      git
 ```
 

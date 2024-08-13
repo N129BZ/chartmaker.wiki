@@ -205,6 +205,7 @@ docker run -it <new image id>
 When the terminal prompt is ready, 
 cd /chartmaker   
 npm install   
+node make    
 ```
 
 Optional Step 11. If you want to save this new image as an archive file   

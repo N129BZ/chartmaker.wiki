@@ -208,7 +208,24 @@ npm install
 node make    
 ```
 
-Optional Step 11. If you want to save this new image as an archive file   
+Optional Step 11. You can create a new image using a dockerfile. The following examples show how you could build a new image from n129bz/chartmaker:v1.35 and then run the application, processing all 53 area charts:
+```
+#dockerfile
+FROM n129bz/chartmaker:v1.35
+ENV PATH="$PATH:/root/.nvm/versions/node/v20.16.0/bin"
+WORKDIR /chartmaker
+CMD ["node", "make", "*"]
+```
+Build the new image from the dockerfile:    
+```
+docker build -t mynewchartmakerimage
+```
+Launch the new image:
+```
+docker run -it mynewchartmakerimage
+```
+    
+Optional Step 12. If you want to save this new image as an archive file   
 NOTE: See https://docs.docker.com/reference/cli/docker/image/save/
 ```
 NOTE: docker will save the file as a .tar archive

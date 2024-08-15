@@ -220,9 +220,9 @@ Build the new image from the dockerfile:
 ```
 docker build -t mynewchartmakerimage
 ```
-Launch the new image, using the volume (-v) switch to specify a local folder that will receive all of the db files:
+Launch the new image non-interactive (no **_-it switch)_**, using the volume (-v) switch to specify a local folder that will receive all of the db files:
 ```
-docker run -it -v /mylocalfolder/charts:/chartmaker/charts mynewchartmakerimage
+docker run -v /mylocalfolder/charts:/chartmaker/charts mynewchartmakerimage
 ```
     
 Optional Step 12. If you want to save this new image as an archive file   

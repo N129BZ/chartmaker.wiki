@@ -100,7 +100,7 @@ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
 After this is done, we must re-source .bashrc to get nvm into the path environment variable, then install node: 
 copy and paste it back into the prompt and hit enter, then:
 
-source .bashrc
+source /root/.bashrc
 nvm install --lts
 nvm use --lts
 ```

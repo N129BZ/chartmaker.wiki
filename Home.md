@@ -78,7 +78,7 @@ The chart zip files are downloaded from the FAA digital raster chart repository 
 
 Note: Most linux machines have Perl installed by default
 
-Step 1. Apt Install
+**Step 1**. Apt Install
 ```
 sudo \   
   apt install -y \
@@ -94,7 +94,7 @@ sudo \
      gdal-bin
 ```
 
-Step 2. - Install node and npm **NOTE: USE OF NVM HIGHLY RECOMMENDED as it will install both node and npm**
+**Step 2**. - Install node and npm **NOTE: USE OF NVM HIGHLY RECOMMENDED as it will install both node and npm**
 ```
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
 
@@ -106,7 +106,7 @@ nvm install --lts
 nvm use --lts
 ```
 
-Step 3. - Clone the repository (shown as cloned from the /home/user folder
+**Step 3**. - Clone the repository (shown as cloned from the /home/user folder
 ```
 cd /home/userid
 git clone https://github.com/n129bz/chartmaker.git
@@ -116,7 +116,7 @@ Step 3. Set execute permissions on perlsetup.sh - In a terminal, navigate to you
 cd /home/userid/chartmaker
 chmod +x perlsetup.sh
 ```
-Step 4. - Run the script
+**Step 4**. - Run the script
 ```
 ./perlsetup.sh
 
@@ -133,21 +133,21 @@ File::Copy
 
 # Installing on a docker image
 
-Step 1. - Pull debian 12 docker image
+**Step 1**. - Pull debian 12 docker image
 ```
 docker pull debian:stable-slim
 ```  
-Step 2. - get the Image ID
+**Step 2**. - get the Image ID
 ```
 docker images
 
 Make note of the 12 character Image ID as listed for the debian image
 ```
-Step 3. - Launch a container that uses this image in an interactive terminal
+**Step 3**. - Launch a container that uses this image in an interactive terminal
 ```
 docker run -it <imageid>
 ```
-Step 4. - Install all required programs    
+**Step 4**. - Install all required programs    
 ```
 apt install -y \   
      sqlite3 \   
@@ -163,7 +163,7 @@ apt install -y \
      git
 ```
 
-Step 5. - install node and npm **NOTE: USE OF NVM HIGHLY RECOMMENDED as it will install both node and npm**
+**Step 5**. - install node and npm **NOTE: USE OF NVM HIGHLY RECOMMENDED as it will install both node and npm**
 ```
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
 
@@ -172,20 +172,20 @@ source /root/.bashrc
 nvm install --lts
 nvm use --lts
 ```
-Step 6. - clone the repository into the base folder**
+**Step 6**. - clone the repository into the base folder**
 ```
 cd /
 git clone https://github.com/n129bz/chartmaker.git
 cd chartmaker
 ```
-Step 7. (Optional) - install and use your favorite text editor (nano shown) and edit the settings.json file to select which chart(s) to process
+**Step 7**. (Optional) - install and use your favorite text editor (nano shown) and edit the settings.json file to select which chart(s) to process
 ```
 apt install nano
 
 nano /chartmaker/settings.json
 ```
 
-Step 8. **MOST IMPORTANT STEP** - commit the docker container **to persist it as a new image**       
+**Step 8**. **MOST IMPORTANT STEP** - commit the docker container **to persist it as a new image**       
 NOTE: See https://ktomk.github.io/pipelines/doc/DOCKER-NAME-TAG.html
 ```
 Enter docker ps -a to list all containers. Make note of the container
@@ -194,12 +194,12 @@ being used and copy the container ID (not an image ID) and enter:
 docker commit <containerid> <your desired image name>
 ```
 
-Step 9. After committing the new container, get the new image id:
+**Step 9**. After committing the new container, get the new image id:
 ```
 docker images
 ```
 
-Step 10. Run the application in a new container
+**Step 10**. Run the application in a new container
 ```
 docker run -it <new image id>
 
@@ -209,7 +209,7 @@ npm install
 node make    
 ```
 
-Optional Step 11. You can create a new image using a dockerfile. The following examples show how you could build a new image from n129bz/chartmaker:v1.35 and then run the application, processing all 53 area charts, and having those chart db's placed in a local folder:
+**Optional Step 11**. You can create a new image using a dockerfile. The following examples show how you could build a new image from n129bz/chartmaker:v1.35 and then run the application, processing all 53 area charts, and having those chart db's placed in a local folder:
 ```
 #dockerfile
 FROM n129bz/chartmaker:v1.35
@@ -226,7 +226,7 @@ Launch the new image non-interactive (no **_-it switch)_**, using the volume (-v
 docker run -v /mylocalfolder/dbfolder:/chartmaker/localfolder mynewchartmakerimage 
 ```
     
-Optional Step 12. If you want to save this new image as an archive file   
+**Optional Step 12**. If you want to save this new image as an archive file   
 NOTE: See https://docs.docker.com/reference/cli/docker/image/save/
 ```
 NOTE: docker will save the file as a .tar archive

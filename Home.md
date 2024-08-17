@@ -111,12 +111,12 @@ nvm use --lts
 cd /home/userid
 git clone https://github.com/n129bz/chartmaker.git
 ```
-Step 3. Set execute permissions on perlsetup.sh - In a terminal, navigate to your cloned instance of chartmaker
+**Step 4**. Set execute permissions on perlsetup.sh - In a terminal, navigate to your cloned instance of chartmaker
 ```
 cd /home/userid/chartmaker
 chmod +x perlsetup.sh
 ```
-**Step 4**. - Run the script
+**Step 5**. - Run the script
 ```
 ./perlsetup.sh
 

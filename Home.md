@@ -34,6 +34,7 @@ The FAA publishes charts 20 days *before* the official chart date, and chartmake
 ```
 "tileimagequality" : 50,   <- percentage (1-100) greatly affects processing speed and database size
 "zoomrange" : "1-12",      <- range of overviews to produce, higher takes longer and can make db huge
+"dbfolder: "",             <- optional folder, if a valid path is used the app will put db files here, otherwise will use default
 ```   
 * ***chartprocessindexes*** control which chart types to process. Each faachartname is an array with 3 values: FAA chart name,
 chart type, and an alias (not used for vfr charts.) The chartprocessindexes array values correspond to the ordinal position (zero-based) in the faachartnames list. Array entries can be reordered or omitted for specific chart(s) processing.   
@@ -220,9 +221,9 @@ Build the new image from the dockerfile:
 ```
 docker build -t mynewchartmakerimage
 ```
-Launch the new image non-interactive (no **_-it switch)_**, using the volume (-v) switch to specify a local folder that will receive all of the db files:
+Launch the new image non-interactive (no **_-it switch)_**, using the volume (-v) switch to specify a local folder that will receive all of the db files. This example requires that you edited settings.json key **_dbfolder_** with the value **_localfolder_**. Docker will mount the local folder into the chartmaker folder on the container:
 ```
-docker run -v /mylocalfolder/charts:/chartmaker/charts mynewchartmakerimage
+docker run -v /mylocalfolder/dbfolder:/chartmaker/localfolder mynewchartmakerimage 
 ```
     
 Optional Step 12. If you want to save this new image as an archive file   

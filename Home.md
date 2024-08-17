@@ -178,7 +178,7 @@ cd /
 git clone https://github.com/n129bz/chartmaker.git
 cd chartmaker
 ```
-**Step 7**. (Optional) - install and use your favorite text editor (nano shown) and edit the settings.json file to select which chart(s) to process
+**Step 7**. (Optional) - install and use your favorite text editor (nano shown) and edit the settings.json file to select which chart(s) to process or to set a dbfolder value if you want the application to put db files in a mounted docker volume (**_see Step 11 below_**)
 ```
 apt install nano
 

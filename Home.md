@@ -156,8 +156,13 @@ apt install -y \
 **Step 3**. - install node and npm **NOTE: USE OF NVM HIGHLY RECOMMENDED as it will install both node and npm**
 ```
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
-
-After this is done, re-source .bashrc to add nvm to the path, then install the long-term-support version of node:
+```
+After this is done, open /root/.bashrc for editing:
+```
+nano /root/.bashrc 
+```
+Add this line at the end of the .bashrc file: **_export GTIFF_SRS_SOURCE=GEOKEYS_**, save and close the file, and then:
+```
 source /root/.bashrc
 nvm install --lts
 nvm use --lts

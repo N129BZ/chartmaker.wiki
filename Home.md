@@ -283,13 +283,13 @@ npm install
 node make    
 ```
 
-**Optional Step 9**. You can create a new image using a dockerfile. The following examples show how you could build a new image from n129bz/chartmaker:v1.35 and then run the application, processing all 53 area charts, and having those chart db's placed in a local folder:
+**Optional Step 9**. You can create a new image using a dockerfile. The following example shows how you could build a new image from n129bz/chartmaker:v1.42 and then run the application, processing all 53 area charts, and having those chart db's placed in a local folder:
 ```
 #dockerfile
-FROM n129bz/chartmaker:v1.41
+FROM n129bz/chartmaker:v1.42
 ENV PATH="$PATH:/root/.nvm/versions/node/v20.16.0/bin"
 WORKDIR /chartmaker
-CMD ["node", "make", "*"]
+CMD ["node", "make", "area-all"]
 ```
 Build the new image from the dockerfile:    
 ```

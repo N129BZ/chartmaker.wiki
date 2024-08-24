@@ -1,5 +1,22 @@
 Welcome to the chartmaker wiki!
 
+### To run:   
+**_node make_** or, **_node make arg_** from the /chartmaker command prompt 
+
+### Optional: Using an argument to control processing
+Chartmaker can process **_one_** of the following arguments: **_area-single=X, area-all, full-single=X, full-all_** where X is an ordinal index number from the appropriate list in settings.json. If no argument is provided, you will be prompted with a menu selection with these choices:
+```
+Select:
+----------------------------------------------------------------
+1 = Process a single area VFR chart
+2 = Process all 52 area VFR charts individually
+3 = Process a single full chart from the full chart list
+4 = Process all of the full charts in the full chart list
+----------------------------------------------------------------
+Your selection:
+```
+After entering your selection, if it is one of the two "single" options you will be prompted with an indexed list to choose from. (see lists in _**settings.json**_ below.)
+
 ### Chartmaker Process Control Files
 
 #### chartdates.json
@@ -22,7 +39,9 @@ The FAA publishes charts 20 days *before* the official chart date, and chartmake
 ```
 "vfrdownloadtemplate": "https://aeronav.faa.gov/visual/<chartdate>/All_Files/<charttype>.zip",   
 "ifrdownloadtemplate": "https://aeronav.faa.gov/enroute/<chartdate>/<charttype>.zip",
-"vfrindividualtemplate": "https://aeronav.faa.gov/visual/<chartdate>/sectional-files/<charttype>.zip",    
+"vfrindividualtemplate": "https://aeronav.faa.gov/visual/<chartdate>/sectional-files/<charttype>.zip", 
+"usvfrwallplanningtemplate": "https://aeronav.faa.gov/visual/<chartdate>/Planning/US_WallPlan.zip",
+   
 ```  
 * ***application flags***   
 ```
@@ -37,19 +56,79 @@ The FAA publishes charts 20 days *before* the official chart date, and chartmake
 "dbfolder: "",             <- optional folder, if a valid path is used the app will put db files here, otherwise will use default
 ```   
 * ***chartprocessindexes*** control which chart types to process. Each faachartname is an array with 3 values: FAA chart name,
-chart type, and an alias (not used for vfr charts.) The chartprocessindexes array values correspond to the ordinal position (zero-based) in the faachartnames list. Array entries can be reordered or omitted for specific chart(s) processing.   
+chart type, and an alias (not used for vfr charts.) The chartprocessindexes array values correspond to the ordinal position (zero-based) in the fullchartlist. Array entries can be reordered or omitted for specific chart(s) processing. Alternatively, any of the full charts can be processed by responding to the prompt with the appropriate value.
+   
 Examples: **[0,6]** or **[6,5,3]**          
-**WARNING**: Editing of any of the faachartnames values will break the application!*   
+**WARNING**: Editing of any of the fullchartlist values will break the application!*   
 ```
-"chartprocessindexes": [0,1,2,3,4,5,6], <- charts represented by indexes 0-5 will be processed, in this order   
-"faachartnames": [   
+"chartprocessindexes": [0,1,2,3,4,5,6,7], <- charts represented by indexes 0-5 will be processed, in this order   
+"fullchartlist": [   
     ["Sectional", "vfr", ""],   <- as in [FAA chart name, type, alias] (no alias used for vfr charts)
     ["Caribbean", "vfr", ""],
     ["Grand_Canyon", "vfr", ""],
     ["Terminal", "vfr", ""],         
     ["Helicopter", "vfr", ""],   
     ["DDECUS", "ifr", "Enroute_Low"],  <- aliases for DDECUS are required (Digital Data Enroute Continental US)
-    ["DDECUS", "ifr", "Enroute_High"]
+    ["DDECUS", "ifr", "Enroute_High"],
+    ["US_VFR_Wall_Planning", "vfr", ""]
+],
+```
+* ***individualchartlist*** allows processing of all 52 area charts, either individually or all:
+```
+"individualchartlist": [
+    [0, "Albuquerque"],
+    [1, "Anchorage"],
+    [2, "Atlanta"],
+    [3, "Bethel"],
+    [4, "Billings"],
+    [5, "Brownsville"],
+    [6, "Cape_Lisburne"],
+    [7, "Charlotte"],
+    [8, "Cheyenne"],
+    [9, "Chicago"],
+    [10, "Cincinnati"],
+    [11, "Cold_Bay"],
+    [12, "Dallas-Ft_Worth"],
+    [13, "Dawson"],
+    [14, "Denver"],
+    [15, "Detroit"],
+    [16, "Dutch_Harbor"],
+    [17, "El_Paso"],
+    [18, "Fairbanks"],
+    [19, "Great_Falls"],
+    [20, "Green_Bay"],
+    [21, "Halifax"],
+    [22, "Hawaiian_Islands"],
+    [23, "Houston"],
+    [24, "Jacksonville"],
+    [25, "Juneau"],
+    [26, "Kansas_City"],
+    [27, "Ketchikan"],
+    [28, "Klamath_Falls"],
+    [29, "Kodiak"],
+    [30, "Lake_Huron"],
+    [31, "Las_Vegas"],
+    [32, "Los_Angeles"],
+    [33, "McGrath"],
+    [34, "Memphis"],
+    [35, "Miami"],
+    [36, "Montreal"],
+    [37, "New_Orleans"],
+    [38, "New_York"],
+    [39, "Nome"],
+    [40, "Omaha"],
+    [41, "Phoenix"],
+    [42, "Point_Barrow"],
+    [43, "Salt_Lake_City"],
+    [44, "San_Antonio"],
+    [45, "San_Francisco"],
+    [46, "Seattle"],
+    [47, "Seward"],
+    [48, "St_Louis"],
+    [49, "Twin_Cities"],
+    [50, "Washington"],
+    [51, "Western_Aleutian_Islands"],
+    [52, "Wichita"]
 ],
 ```       
 * ***layertypeindex*** controls the layertype and therefore how it will be rendered on a map, for example If you will be overlaying an OSM map with your chartmaker map*   
@@ -207,7 +286,7 @@ node make
 **Optional Step 9**. You can create a new image using a dockerfile. The following examples show how you could build a new image from n129bz/chartmaker:v1.35 and then run the application, processing all 53 area charts, and having those chart db's placed in a local folder:
 ```
 #dockerfile
-FROM n129bz/chartmaker:v1.35
+FROM n129bz/chartmaker:v1.41
 ENV PATH="$PATH:/root/.nvm/versions/node/v20.16.0/bin"
 WORKDIR /chartmaker
 CMD ["node", "make", "*"]

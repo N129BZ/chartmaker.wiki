@@ -295,7 +295,7 @@ Build the new image from the dockerfile:
 ```
 docker build -t mynewchartmakerimage
 ```
-Launch the new image using the volume (-v) switch to specify a local folder that will receive all of the db files: This example shows how to specify an external chart folder (using the _**required**_ value **_"externalcharts"._**) If the application knows it is running in a Docker container, it will look for this folder and will use that mapped volume to save all processed databases:
+Launch the new image using the volume (-v) switch to specify a local folder that will receive all of the db files: This example shows how to specify an external chart folder (using the _**required**_ value **_"externalcharts"._**) If the application knows it is running in a Docker container, it will look for this volume name and will use it as the location to save all processed databases:
 ```
 docker run -it -v /mylocalfolder/charts:/chartmaker/externalcharts mynewchartmakerimage 
 ```

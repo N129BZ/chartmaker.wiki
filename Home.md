@@ -295,9 +295,9 @@ Build the new image from the dockerfile:
 ```
 docker build -t mynewchartmakerimage
 ```
-Launch the new image non-interactive (no **_-it switch)_**, using the volume (-v) switch to specify a local folder that will receive all of the db files. This example requires that you edited settings.json key **_dbfolder_** with the value **_localfolder_**. Docker will mount the local folder into the chartmaker folder on the container:
+Launch the new image non-interactive (no **_-it switch)_**, using the volume (-v) switch to specify a local folder that will receive all of the db files. This example requires that you edited settings.json key **_dbfolder_** with the value **_externalcharts_**. Docker will mount the local folder into the chartmaker folder on the container:
 ```
-docker run -v /mylocalfolder/dbfolder:/chartmaker/localfolder mynewchartmakerimage 
+docker run -v /mylocalfolder/charts:/chartmaker/externalcharts mynewchartmakerimage 
 ```
     
 **Optional Step 10**. If you want to save this new image as an archive file   

@@ -7,7 +7,7 @@ Welcome to the chartmaker wiki!
 * Start chartserver: _**node make**_   **(NOTE: run _node make -s or --settings_ to show all settings.json values)**
 
 ### Optional: Using an argument to control processing
-Chartmaker can process **_one_** of the following arguments: **_-h or --help_**, **_-s or -settings_**, **_area-single=X, area-all, full-single=X, full-all_** where X is an ordinal index number from the appropriate list in settings.json. If no argument is provided, you will be prompted with a menu selection with these choices:
+Chartmaker can process **_one_** of the following arguments: **_-h or --help_**, **_-s or -settings_**, **_area-single=X, area-all, full-single=X, full-all_** where X is an ordinal index number from the appropriate list in settings.json. **If no argument is provided**, you will be prompted with a menu selection with these choices:
 ```
 Select:
 ----------------------------------------------------------------

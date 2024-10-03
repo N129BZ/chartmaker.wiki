@@ -12,7 +12,7 @@ Chartmaker can process **_one_** of the following arguments: **_-h or --help_**,
 Select:
 ----------------------------------------------------------------
 1 = Process a single area VFR chart
-2 = Process all 52 area VFR charts individually
+2 = Process all 53 area VFR charts individually
 3 = Process a single full chart from the full chart list
 4 = Process all of the full charts in the full chart list
 ----------------------------------------------------------------
@@ -76,7 +76,7 @@ Examples: **[0,6]** or **[6,5,3]**
     ["US_VFR_Wall_Planning", "vfr", ""]
 ],
 ```
-* ***individualchartlist*** allows processing of all 52 area charts, either individually or all:
+* ***individualchartlist*** allows processing of all 53 area charts, either individually or all:
 ```
 "individualchartlist": [
     [0, "Albuquerque"],

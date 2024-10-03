@@ -299,7 +299,7 @@ Launch the new image using the volume (-v) switch to specify a local folder that
 docker run -it -v /mylocalfolder/charts:/chartmaker/externalcharts mynewchartmakerimage 
 ```
     
-**Optional Step 10**. If you want to save this new image as an archive file   
+**Optional Step 9**. If you want to save this new image as an archive file   
 NOTE: See https://docs.docker.com/reference/cli/docker/image/save/
 ```
 NOTE: docker will save the file as a .tar archive

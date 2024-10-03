@@ -202,13 +202,10 @@ cd /home/<username>
 git clone https://github.com/n129bz/chartmaker.git
 ```
 
-**Step 6**. Set execute permissions on perlsetup.sh - In a terminal, navigate to your cloned instance of chartmaker
+**Step 6**. Set execute permissions on perlsetup.sh - In a terminal, navigate to your cloned instance of chartmaker, then run the script:
 ```
 cd /home/userid/chartmaker
 chmod +x perlsetup.sh
-```
-**Step 7**. - Run the script
-```
 ./perlsetup.sh
 
 *Note: This will install the following Perl utilities: 
@@ -248,15 +245,17 @@ apt install -y \
 ```
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
 ```
-After this is done, open /root/.bashrc for editing:
+After this is done, open /root/.bashrc for editing: (shown using **_nano_** editor)
 ```
 nano /root/.bashrc 
+
+Add this line at the end of the .bashrc file: 
+export GTIFF_SRS_SOURCE=GEOKEYS 
 ```
-Add this line at the end of the .bashrc file: **_export GTIFF_SRS_SOURCE=GEOKEYS_**, save and close the file, and then:
+Save and close the file, re-source it, and then install Node:
 ```
 source /root/.bashrc
 nvm install --lts
-nvm use --lts
 ```
 **Step 4**. - clone the repository into the base folder**
 ```

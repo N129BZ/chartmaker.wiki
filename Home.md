@@ -262,7 +262,7 @@ cd /
 git clone https://github.com/n129bz/chartmaker.git
 cd chartmaker
 ```
-**Step 5**. Use your favorite text editor (nano shown) and edit the settings.json file to select which chart(s) to process. See above for what is in **_settings.json_**
+**Step 5**. Use your favorite text editor (nano shown) and edit the settings.json file to select which chart(s) to process. See above for what is in **_[settings.json](https://github.com/N129BZ/chartmaker/wiki#settingsjson-values)_**
 ```
 nano /chartmaker/settings.json
 ```

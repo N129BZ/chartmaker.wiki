@@ -256,13 +256,13 @@ Save and close the file, re-source it, and then install Node:
 source /root/.bashrc
 nvm install --lts
 ```
-**Step 4**. - clone the repository into the base folder**
+**Step 4**. Clone the repository into the base folder**
 ```
 cd /
 git clone https://github.com/n129bz/chartmaker.git
 cd chartmaker
 ```
-**Step 5**. Use your favorite text editor (nano shown) and edit the settings.json file to select which chart(s) to process or to set a dbfolder value if you want the application to put db files in a mounted docker volume (**_see Step 11 below_**)
+**Step 5**. Use your favorite text editor (nano shown) and edit the settings.json file to select which chart(s) to process. See above for what is in **_settings.json_**
 ```
 nano /chartmaker/settings.json
 ```

@@ -221,9 +221,9 @@ File::Copy
 
 # Installing on a docker image
 
-**Step 1**. - Pull debian 12 docker image
+**Step 1**. - Pull and run the ubuntu-small osgeo/gdal docker image
 ```
-docker run -it debian:stable-slim
+docker run -it ghcr.io/osgeo/gdal:ubuntu-small-3.9.2
 ```  
 **Step 2**. - Install all required programs    
 ```
@@ -236,8 +236,7 @@ apt install -y \
      build-essential \    
      libgdal-dev \ 
      libssl-dev \
-     cpanminus \        
-     gdal-bin \   
+     cpanminus \          
      git
 ```
 
@@ -263,30 +262,19 @@ cd /
 git clone https://github.com/n129bz/chartmaker.git
 cd chartmaker
 ```
-**Step 5**. (Optional) - install and use your favorite text editor (nano shown) and edit the settings.json file to select which chart(s) to process or to set a dbfolder value if you want the application to put db files in a mounted docker volume (**_see Step 11 below_**)
+**Step 5**. Use your favorite text editor (nano shown) and edit the settings.json file to select which chart(s) to process or to set a dbfolder value if you want the application to put db files in a mounted docker volume (**_see Step 11 below_**)
 ```
-apt install nano
-
 nano /chartmaker/settings.json
 ```
 
-**Step 6**. **MOST IMPORTANT STEP** - commit the docker container **to persist it as a new image**       
-NOTE: See https://ktomk.github.io/pipelines/doc/DOCKER-NAME-TAG.html
+**Step 6**. **MOST IMPORTANT STEP** - commit the docker container **to persist it as a new image.** In a separate terminal, enter docker ps -a to list all containers. Make note of the container being used and copy the container ID (not an image ID) and enter:      
 ```
-Enter docker ps -a to list all containers. Make note of the container
-being used and copy the container ID (not an image ID) and enter:
-
 docker commit <containerid> <your desired image name>
 ```
 
-**Step 7**. After committing the new container, get the new image id:
+**Step 7**. After committing the new container, run the application:
 ```
-docker images
-```
-
-**Step 8**. Run the application in a new container
-```
-docker run -it <new image id>
+docker run -it <your created image name>
 
 When the terminal prompt is ready, 
 cd /chartmaker   
@@ -294,10 +282,10 @@ npm install
 node make    
 ```
 
-**Optional Step 9**. You can create a new image using a dockerfile. The following example shows how you could build a new image from n129bz/chartmaker:v1.42 and then run the application, processing all 53 area charts, and having those chart db's placed in a local folder:
+**Optional Step 8**. You can create a new image using a dockerfile. The following example shows how you could build a new image from n129bz/chartmaker:latest and then run the application, processing all 53 area charts, and having those chart db's placed in a local folder:
 ```
 #dockerfile
-FROM n129bz/chartmaker:v1.42
+FROM n129bz/chartmaker:latest
 ENV PATH="$PATH:/root/.nvm/versions/node/v20.16.0/bin"
 WORKDIR /chartmaker
 CMD ["node", "make", "area-all"]

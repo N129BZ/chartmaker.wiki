@@ -179,26 +179,35 @@ sudo \
 **Step 2**. - Install node and npm **NOTE: USE OF NVM HIGHLY RECOMMENDED as it will install both node and npm**
 ```
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
+```
 
-After this is done, we must re-source .bashrc to get nvm into the path environment variable, then install node: 
-copy and paste it back into the prompt and hit enter, then:
+**Step 3** Edit .bashrc to create the **GTIFF_SRS_SOURCE** environment variable: (shown using _**nano**_ editor) 
+```
+nano /home/<username>/.bashrc
 
-source /root/.bashrc
+Add this line at the end of the .bashrc file:
+ 
+export GTIFF_SRS_SOURCE=GEOKEYS
+```
+
+**Step 4.** Save and close .bashrc and then re-source it and install Node:
+```
+source /home/<username>/.bashrc
 nvm install --lts
-nvm use --lts
 ```
 
-**Step 3**. - Clone the repository (shown as cloned from the /home/user folder
+**Step 5**. - Clone the repository (shown as cloned from the /home/user folder
 ```
-cd /home/userid
+cd /home/<username>
 git clone https://github.com/n129bz/chartmaker.git
 ```
-**Step 4**. Set execute permissions on perlsetup.sh - In a terminal, navigate to your cloned instance of chartmaker
+
+**Step 6**. Set execute permissions on perlsetup.sh - In a terminal, navigate to your cloned instance of chartmaker
 ```
 cd /home/userid/chartmaker
 chmod +x perlsetup.sh
 ```
-**Step 5**. - Run the script
+**Step 7**. - Run the script
 ```
 ./perlsetup.sh
 

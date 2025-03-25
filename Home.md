@@ -172,7 +172,6 @@ sudo \
      build-essential \
      libssl-dev \
      libgdal-dev \
-     cpanminus \
      gdal-bin
 ```
 
@@ -202,22 +201,6 @@ cd /home/<username>
 git clone https://github.com/n129bz/chartmaker.git
 ```
 
-**Step 6**. Set execute permissions on perlsetup.sh - In a terminal, navigate to your cloned instance of chartmaker, then run the script:
-```
-cd /home/userid/chartmaker
-chmod +x perlsetup.sh
-./perlsetup.sh
-
-*Note: This will install the following Perl utilities: 
-strict
-warnings
-autodie
-Carp
-Modern::Perl
-Params::Validate
-File::Slurp
-File::Copy
-```
 
 # Installing on a docker image
 
@@ -236,7 +219,6 @@ apt install -y \
      build-essential \    
      libgdal-dev \ 
      libssl-dev \
-     cpanminus \          
      git
 ```
 

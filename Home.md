@@ -172,6 +172,7 @@ sudo \
      build-essential \
      libssl-dev \
      libgdal-dev \
+     cpanminus \
      gdal-bin
 ```
 
@@ -201,6 +202,7 @@ cd /home/<username>
 git clone https://github.com/n129bz/chartmaker.git
 ```
 
+** Step 6**. - Give Execute permission to the perlinstall.sh script and run it to install Perl modules
 
 # Installing on a docker image
 
@@ -219,6 +221,8 @@ apt install -y \
      build-essential \    
      libgdal-dev \ 
      libssl-dev \
+     cpanminus \
+     gdal-bin \
      git
 ```
 

@@ -210,7 +210,7 @@ git clone https://github.com/n129bz/chartmaker.git
 ```
 docker run -it ghcr.io/osgeo/gdal:ubuntu-small-3.9.2
 ```  
-**Step 2**. - Install all required programs    
+**Step 2**. - Run _**apt update**_ and then install all required programs    
 ```
 apt install -y \   
      sqlite3 \   
